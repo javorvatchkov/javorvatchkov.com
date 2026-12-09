@@ -15,22 +15,21 @@
 	<div class="hero-photo">
 		<img src={profile.heroImage} alt="Javor at a desk, facing a window of trees" />
 	</div>
-	<div class="hanger">
-		<p>Located in the {profile.location}</p>
-		<div class="globe" aria-hidden="true">
-			<span></span>
-			<i></i>
-			<b></b>
+	<div class="hero-intro">
+		<img class="hero-avatar" src={profile.avatarImage} alt="Portrait of {profile.name}" />
+		<div class="hero-text">
+			<div class="hero-identity">
+				<h1>{profile.name}</h1>
+				<p class="hero-role">{profile.title}</p>
+			</div>
+			<p class="hero-bio">{profile.intro}</p>
 		</div>
 	</div>
-	<div class="hero-copy">
-		<div class="arrow" aria-hidden="true">↘</div>
-		<h4><span>Builder</span> Design Engineer</h4>
-	</div>
-	<div class="big-name">
-		<h1>{profile.name}—</h1>
-	</div>
-	<div class="white-cap"></div>
+	<ul class="hero-steps">
+		{#each processSteps as step, i (step)}
+			<li class={{ accent: i !== 1 }}>{step}</li>
+		{/each}
+	</ul>
 </section>
 
 <section class="section">

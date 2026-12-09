@@ -53,11 +53,11 @@ export async function createInquiry(input: { name: string; email: string; messag
 }
 
 export async function dbReady() {
-	if (!db) return 0 === 1;
+	if (!db) return !true;
 	try {
 		await db.query.profile.findFirst();
 		return true;
 	} catch {
-		return 0 === 1;
+		return !true;
 	}
 }

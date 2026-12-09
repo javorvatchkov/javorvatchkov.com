@@ -24,7 +24,7 @@ html,
 body {
 	margin: 0;
 	min-height: 100%;
-	background: var(--ink);
+	background: #1e1e1e;
 	color: var(--ink);
 	font-family: var(--font);
 	font-size: clamp(16px, 1.2vw, 19px);
@@ -76,7 +76,7 @@ p {
 }
 
 .shell {
-	background: var(--paper);
+	background: #1e1e1e;
 	min-height: 100%;
 }
 
@@ -151,16 +151,20 @@ p {
 
 .hero {
 	position: relative;
+	isolation: isolate;
 	min-height: 100svh;
-	background: #6a7c7c;
+	background: #1e1e1e;
 	color: #fff;
 	overflow: hidden;
+	display: grid;
+	grid-template-rows: auto 1fr;
+	padding: 6.5rem var(--pad) clamp(2rem, 8vh, 4.5rem);
 }
 
 .hero-photo {
 	position: absolute;
-	inset: 0 0 12vh auto;
-	width: min(52vw, 46rem);
+	inset: 0;
+	z-index: 0;
 	overflow: hidden;
 }
 
@@ -169,119 +173,84 @@ p {
 	height: 100%;
 	object-fit: cover;
 	object-position: 55% 50%;
-	transform: scale(1.04);
 }
 
 .hero-photo::after {
 	content: '';
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(90deg, rgba(28, 29, 32, 0.28), transparent 35%);
+	background:
+		linear-gradient(
+			90deg,
+			rgb(16 24 28 / 0.78) 0%,
+			rgb(16 24 28 / 0.42) 34%,
+			rgb(16 24 28 / 0.12) 58%,
+			transparent 78%
+		),
+		linear-gradient(180deg, rgb(16 24 28 / 0.28) 0%, transparent 28%, rgb(8 12 14 / 0.5) 100%);
 }
 
-.hanger {
-	position: absolute;
-	top: 8.5rem;
-	right: 0;
-	display: flex;
-	align-items: center;
-	gap: 1rem;
-	background: var(--ink);
-	color: #fff;
-	padding: 0.85rem 1.2rem 0.85rem 1.6rem;
-	border-radius: 6rem 0 0 6rem;
-	z-index: 3;
-}
-
-.hanger p {
-	font-size: 0.72rem;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	max-width: 7.5rem;
-	line-height: 1.25;
-}
-
-.globe {
-	width: 3.4rem;
-	height: 3.4rem;
-	border: 1px solid rgba(255, 255, 255, 0.45);
-	border-radius: 50%;
+.hero-intro {
 	position: relative;
-	overflow: hidden;
+	z-index: 2;
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	max-width: 44rem;
 }
 
-.globe span {
-	position: absolute;
-	inset: 8%;
-	border: 1px solid rgba(255, 255, 255, 0.35);
+.hero-avatar {
+	width: 4.75rem;
+	height: 4.75rem;
+	flex: 0 0 auto;
 	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: 0 0 0 3px rgb(255 255 255 / 0.22);
 }
 
-.globe i {
-	position: absolute;
-	left: 0;
-	right: 0;
-	height: 1px;
-	top: 50%;
-	background: rgba(255, 255, 255, 0.35);
+.hero-identity {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.45rem 0.85rem;
 }
 
-.globe b {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	width: 1px;
-	left: 50%;
-	background: rgba(255, 255, 255, 0.35);
+.hero-intro h1 {
+	font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
 }
 
-.hero-copy {
-	position: absolute;
-	left: var(--pad);
-	bottom: 28vh;
+.hero-role {
+	color: #b7c9c3;
+	font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+}
+
+.hero-bio {
+	margin-top: 0.7rem;
+	max-width: 34rem;
+	color: rgb(244 247 246 / 0.88);
+	font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+	line-height: 1.45;
+}
+
+.hero-steps {
+	position: relative;
 	z-index: 2;
-	max-width: 28rem;
+	align-self: center;
+	font-size: clamp(2.6rem, 7vw, 5.4rem);
+	font-weight: 500;
+	letter-spacing: -0.055em;
+	line-height: 0.98;
 }
 
-.hero-copy .arrow {
-	margin-bottom: 0.8rem;
+.hero-steps li {
+	color: #f4f7f6;
 }
 
-.hero-copy h4 {
-	font-size: clamp(1.4rem, 2.2vw, 2.2rem);
-	line-height: 1.25;
-}
-
-.hero-copy h4 span {
+.hero-steps li.accent {
 	color: var(--accent);
-}
-
-.big-name {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 8vh;
-	overflow: hidden;
-	z-index: 2;
-	pointer-events: none;
-}
-
-.big-name h1 {
-	font-size: clamp(3.4rem, 11vw, 10rem);
-	line-height: 0.9;
-	white-space: nowrap;
-	padding-left: var(--pad);
-	letter-spacing: -0.04em;
-}
-
-.white-cap {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	height: 12vh;
-	background: var(--paper);
-	border-radius: 1.5rem 1.5rem 0 0;
 }
 
 .section {
@@ -619,19 +588,16 @@ p {
 	}
 
 	.hero-photo {
-		width: 100%;
-		inset: 0 0 18vh;
-		opacity: 0.85;
+		inset: 0;
+	}
+
+	.hero-steps {
+		font-size: clamp(2.25rem, 10vw, 3.6rem);
 	}
 
 	.intro-grid,
 	.process {
 		grid-template-columns: 1fr;
-	}
-
-	.hanger {
-		top: auto;
-		bottom: 20vh;
 	}
 
 	.container.medium {
@@ -650,7 +616,8 @@ p {
 		gap: 0.35rem;
 	}
 
-	.big-name h1 {
-		font-size: 18vw;
+	.hero-avatar {
+		width: 3.75rem;
+		height: 3.75rem;
 	}
 }

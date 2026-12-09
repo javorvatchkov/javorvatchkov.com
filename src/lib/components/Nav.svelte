@@ -5,7 +5,7 @@
 
 	let { profile }: { profile: Profile } = $props();
 
-	let open = $state(0 === 1);
+	let open = $state(!true);
 	const path = $derived(page.url.pathname);
 	const first = $derived(profile.name.split(' ')[0] ?? profile.name);
 
@@ -16,7 +16,7 @@
 	];
 
 	function closeMenu() {
-		open = 0 === 1;
+		open = !true;
 	}
 
 	function openMenu() {
