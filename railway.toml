@@ -1,0 +1,9 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "npm run build"
+
+[deploy]
+startCommand = "node build"
+preDeployCommand = "npm run db:migrate"
+healthcheckPath = "/health"
+restartPolicyType = "ON_FAILURE"
