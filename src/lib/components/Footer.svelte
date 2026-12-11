@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Profile } from '#lib/content';
 	import { magnetic } from '#lib/magnetic';
+	import StackSection from '#lib/components/StackSection.svelte';
 	import { SvelteDate } from 'svelte/reactivity';
 
 	let { profile }: { profile: Profile } = $props();
@@ -21,6 +22,7 @@
 	});
 </script>
 
+<StackSection end>
 <footer class="footer">
 	<div class="container medium">
 		<h2>
@@ -49,3 +51,4 @@
 		</div>
 	</div>
 </footer>
+</StackSection>

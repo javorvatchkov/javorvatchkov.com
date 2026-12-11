@@ -7,6 +7,6 @@
 	<meta name="description" content={description} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	<meta property="og:image" content="/hero.png" />
+	<meta property="og:image" content="/hero.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>

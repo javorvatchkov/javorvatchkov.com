@@ -3,41 +3,59 @@ import { defaultProfile, defaultProjects, type Profile, type Project } from '#li
 import { db } from './db';
 import { inquiries, profile, projects } from './db/schema';
 
+let dbWarningLogged = false;
+
+function warnDatabaseUnavailable() {
+	if (dbWarningLogged) return;
+	dbWarningLogged = true;
+	console.warn('Database unavailable, using fallback content.');
+}
+
 export async function getProfile(): Promise<Profile> {
 	if (!db) return defaultProfile;
-	const row = await db.query.profile.findFirst({ where: eq(profile.id, 1) });
-	if (!row) return defaultProfile;
-	return {
-		name: row.name,
-		title: row.title,
-		location: row.location,
-		tagline: row.tagline,
-		intro: row.intro,
-		about: row.about,
-		email: row.email,
-		linkedin: row.linkedin,
-		github: row.github,
-		heroImage: row.heroImage,
-		avatarImage: row.avatarImage
-	};
+	try {
+		const row = await db.query.profile.findFirst({ where: eq(profile.id, 1) });
+		if (!row) return defaultProfile;
+		return {
+			name: row.name,
+			title: row.title,
+			location: row.location,
+			tagline: row.tagline,
+			intro: row.intro,
+			about: row.about,
+			email: row.email,
+			linkedin: row.linkedin,
+			github: row.github,
+			heroImage: row.heroImage,
+			avatarImage: row.avatarImage
+		};
+	} catch {
+		warnDatabaseUnavailable();
+		return defaultProfile;
+	}
 }
 
 export async function getProjects(): Promise<Project[]> {
 	if (!db) return defaultProjects;
-	const rows = await db.query.projects.findMany({ orderBy: [asc(projects.sortOrder)] });
-	if (rows.length === 0) return defaultProjects;
-	return rows.map((row) => ({
-		slug: row.slug,
-		title: row.title,
-		role: row.role,
-		year: row.year,
-		summary: row.summary,
-		body: row.body,
-		url: row.url,
-		thumbnail: row.thumbnail,
-		color: row.color,
-		sortOrder: row.sortOrder
-	}));
+	try {
+		const rows = await db.query.projects.findMany({ orderBy: [asc(projects.sortOrder)] });
+		if (rows.length === 0) return defaultProjects;
+		return rows.map((row) => ({
+			slug: row.slug,
+			title: row.title,
+			role: row.role,
+			year: row.year,
+			summary: row.summary,
+			body: row.body,
+			url: row.url,
+			thumbnail: row.thumbnail,
+			color: row.color,
+			sortOrder: row.sortOrder
+		}));
+	} catch {
+		warnDatabaseUnavailable();
+		return defaultProjects;
+	}
 }
 
 export async function getProject(slug: string): Promise<Project | undefined> {
@@ -53,11 +71,11 @@ export async function createInquiry(input: { name: string; email: string; messag
 }
 
 export async function dbReady() {
-	if (!db) return !true;
+	if (!db) return false;
 	try {
 		await db.query.profile.findFirst();
 		return true;
 	} catch {
-		return !true;
+		return false;
 	}
 }

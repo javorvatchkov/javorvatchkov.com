@@ -5,13 +5,17 @@ import { profile, projects } from './schema';
 export async function seedIfEmpty() {
 	if (!db) return;
 
-	const existing = await db.query.profile.findFirst();
-	if (!existing) {
-		await db.insert(profile).values({ id: 1, ...defaultProfile });
-	}
+	try {
+		const existing = await db.query.profile.findFirst();
+		if (!existing) {
+			await db.insert(profile).values({ id: 1, ...defaultProfile });
+		}
 
-	const existingProjects = await db.query.projects.findFirst();
-	if (!existingProjects) {
-		await db.insert(projects).values(defaultProjects);
+		const existingProjects = await db.query.projects.findFirst();
+		if (!existingProjects) {
+			await db.insert(projects).values(defaultProjects);
+		}
+	} catch {
+		console.warn('Database seed skipped: Postgres is not reachable.');
 	}
 }

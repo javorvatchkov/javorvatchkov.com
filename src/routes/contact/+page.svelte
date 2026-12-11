@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import StackSection from '#lib/components/StackSection.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -8,13 +9,16 @@
 
 <Seo title="Contact • {profile.name}" description="Let’s work together." />
 
-<section class="page-hero">
-	<div class="container">
-		<p class="eyebrow">Contact</p>
-		<h1>Let’s work together</h1>
-	</div>
-</section>
+<StackSection>
+	<section class="page-hero">
+		<div class="container">
+			<p class="eyebrow">Contact</p>
+			<h1>Let’s work together</h1>
+		</div>
+	</section>
+</StackSection>
 
+<StackSection>
 <section class="section" style="padding-top: 0;">
 	<div class="container medium">
 		<p class="prose" style="margin-bottom: 2rem;">
@@ -50,3 +54,4 @@
 		{/if}
 	</div>
 </section>
+</StackSection>

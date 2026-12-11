@@ -14,7 +14,7 @@ npm run db:migrate
 npm run dev
 ```
 
-Without `DATABASE_URL` the pages still render from fallback content. The contact form needs the database.
+Without `DATABASE_URL`, or if Postgres is not running, pages still render from fallback content. The contact form needs the database.
 
 ## Railway
 

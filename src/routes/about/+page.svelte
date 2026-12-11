@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import StackSection from '#lib/components/StackSection.svelte';
 	import { processSteps } from '#lib/content';
 	import type { PageProps } from './$types';
 
@@ -9,13 +10,16 @@
 
 <Seo title="About • {profile.name}" description={profile.about} />
 
-<section class="page-hero">
-	<div class="container">
-		<p class="eyebrow">About</p>
-		<h1>{profile.title}</h1>
-	</div>
-</section>
+<StackSection>
+	<section class="page-hero">
+		<div class="container">
+			<p class="eyebrow">About</p>
+			<h1>{profile.title}</h1>
+		</div>
+	</section>
+</StackSection>
 
+<StackSection>
 <section class="section" style="padding-top: 0;">
 	<div class="container medium">
 		<div class="prose">
@@ -29,3 +33,4 @@
 		</ul>
 	</div>
 </section>
+</StackSection>
